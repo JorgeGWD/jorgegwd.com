@@ -1,16 +1,11 @@
-import React, { useState } from 'react'
+import React from 'react'
 import './Skills.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-  faDesktop,
-  faBuilding,
-  faCalendarAlt,
-  faMapMarker,
-} from '@fortawesome/free-solid-svg-icons'
+import { faDesktop, faBuilding, faCalendarAlt } from '@fortawesome/free-solid-svg-icons'
 import Button from '../Common/Button/Button'
+import SectionHeading from '../Common/SectionHeading/SectionHeading'
 
-const Skills = () => {
-  const [experience] = useState([
+const experience = [
     {
       title: 'Frontend Developer',
       company: 'Freelance',
@@ -127,108 +122,83 @@ const Skills = () => {
         '<li>Developed an e-commerce platform using Joomla.</li>' +
         '<li>Customized plugins using PHP.</li>',
     },
-  ])
+  
+]
 
-  const [skills] = useState([
-    {
-      title: 'Frontend & Frameworks',
-      skills: 'React, Next.js, JavaScript, TypeScript, React Native, Angular',
-    },
-    {
-      title: 'Frontend Architecture & Engineering',
-      skills:
-        'Modular architecture, Reusable components, Scalable frontend design, State management, Protected routes, Role-based access control',
-    },
-    {
-      title: 'APIs & Integration',
-      skills:
-        'REST APIs, GraphQL, Frontend-backend integration, Authentication, API response mapping and transformation, Loading, error, and incomplete data states',
-    },
-    {
-      title: 'UI, UX & Performance',
-      skills:
-        'HTML, CSS, Sass, Responsive design, Accessibility, Performance optimization, Resource optimization, Visual consistency',
-    },
-    {
-      title: 'Tools & Platforms',
-      skills: 'Git, GitHub, Node.js, CI/CD, Figma, VTEX, WordPress, Joomla',
-    },
-    {
-      title: 'Product Domains',
-      skills:
-        'E-commerce, Editorial platforms, Mobility, Booking, Dashboards, Multi-role applications',
-    },
-  ])
+const summaries = {
+  "Freelance": "Responsive web solutions for clients across corporate, commercial, real estate and service industries.",
+  "Flixcy": "Modular frontend features for a multi-role mobility platform, supporting passenger and driver workflows.",
+  "Globant": "Frontend engineering for a content-intensive editorial platform, with a focus on reusable components and performance.",
+  "Tita Media": "Reusable React components and storefront optimization for e-commerce projects.",
+  "Laika": "Cross-platform component library for Android and iOS, aligning UI design and API-connected functionality.",
+  "SoftArs": "Technical guidance, team coordination and hands-on frontend development across platform initiatives.",
+  "Minami Design": "Company website and React dashboard for Aera.",
+  "Lear Express": "Website development, maintenance, SEO and collaboration with PHP backend teams.",
+  "Fundación CENAMEC": "Teacher education portal development and plugin management.",
+  "Tecnología Venova, C.A.": "Joomla e-commerce platform and PHP plugin customization."
+}
+const competencies = [
+  ['Frontend architecture', 'Modular architecture, reusable components, scalable frontend design, state management, protected routes and role-based interfaces.'],
+  ['APIs & integration', 'REST, GraphQL, authentication, frontend-backend integration, response mapping and loading, error and incomplete-data states.'],
+  ['UI, UX & performance', 'Responsive design, accessibility, resource optimization and visual consistency.'],
+  ['Development workflow', 'Git, GitHub, Node.js, CI/CD, Figma, VTEX, WordPress and Joomla.'],
+]
 
+const ExperienceEntry = ({ item }) => (
+  <article className="career-entry">
+    <p className="career-entry__date"><FontAwesomeIcon icon={faCalendarAlt} aria-hidden="true" /> {item.date.replace(' - ', ' — ')}</p>
+    <div className="career-entry__identity">
+      <h3><FontAwesomeIcon icon={faBuilding} aria-hidden="true" /> {item.company}</h3>
+      <p className="career-entry__role"><FontAwesomeIcon icon={faDesktop} aria-hidden="true" /> {item.title}</p>
+    </div>
+    <div className="career-entry__description">
+      <p>{summaries[item.company]}</p>
+      <p className="career-entry__stack">{item.technologies.join(' · ')}</p>
+      <details className="career-entry__details">
+        <summary>Contributions</summary>
+        <ul>{Array.from(item.details.matchAll(/<li>(.*?)<\/li>/g), match => match[1].replace(/<\/?strong>/g, '')).map((detail) => <li key={detail}>{detail}</li>)}</ul>
+      </details>
+    </div>
+  </article>
+)
+
+export default function Skills() {
   return (
     <div className="container" id="experience">
       <div className="skills content">
         <div className="skills__box">
-          <section>
-            <div className="experience__section">
-              <h1>Experience</h1>
-              <div className="experience">
-                {experience.map((experience, key) => (
-                  <div className="experience__data" key={key}>
-                    <div className="data box">
-                      <div className="experience__data__info title">
-                        <FontAwesomeIcon icon={faDesktop} />
-                        <h2>{experience.title}</h2>
-                      </div>
-                      <div className="experience__data__info place">
-                        <FontAwesomeIcon icon={faBuilding} />
-                        <span>{experience.company}</span>
-                      </div>
-                      <div className="experience__data__info date">
-                        <FontAwesomeIcon icon={faCalendarAlt} />
-                        <p>{experience.date}</p>
-                      </div>
-                      <div className="experience__technologies">
-                        {experience.technologies.map((technology, key) => (
-                          <span className="experience__technology" key={key}>
-                            {technology}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="line">
-                      <FontAwesomeIcon icon={faMapMarker} />
-                    </div>
-                    <div className="list">
-                      <ul
-                        dangerouslySetInnerHTML={{
-                          __html: experience.details,
-                        }}
-                      ></ul>
-                    </div>
-                  </div>
+          <section className="practice-spread" aria-labelledby="experience-title">
+            <div className="career-column">
+              <SectionHeading number="02" label="Professional background" title="Experience" id="experience-title" description="From web development to modular frontend architecture, digital products and technical leadership." dark />
+              {experience.slice(0, 6).map(item => <ExperienceEntry key={item.company} item={item} />)}
+              <details className="career-more">
+                <summary>Earlier experience · 2010–2018</summary>
+                {experience.slice(6).map(item => <ExperienceEntry key={item.company} item={item} />)}
+              </details>
+            </div>
+            <div className="integrated-skills" id="skills" aria-labelledby="skills-title">
+              <SectionHeading number="03" label="Technical practice" title="Skills" id="skills-title" description="Technologies are the tools. Architecture, integration and product thinking are how I put them to work." dark />
+              <div className="skills-core">
+                <h3>Core technologies</h3>
+                <div className="skills-core__names">
+                  {['React', 'Next.js', 'TypeScript', 'JavaScript'].map(technology => <span key={technology}>{technology}</span>)}
+                  <p>Additional experience with React Native, Angular, HTML, CSS and Sass.</p>
+                </div>
+              </div>
+              <div className="skills-competencies">
+                {competencies.map(([title, description], index) => (
+                  <article key={title}>
+                    <span className="skills-competencies__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <div><h3>{title}</h3><p>{description}</p></div>
+                  </article>
                 ))}
               </div>
+              <div className="skills-domains"><h3>Product experience</h3><p>E-commerce / Editorial platforms / Mobility / Booking / Dashboards / Multi-role applications</p></div>
+              <div className="skills-cv"><Button className="ghost__btn" href="https://drive.google.com/file/d/1pvO1xkI7ZKjdKUQ4cM0WPaBtjOMscJ2D/view?usp=drive_link" target="_blank" rel="noopener noreferrer" text="Download CV" /></div>
             </div>
-            <div className="skills__section">
-              <h1>Skills</h1>
-              <div className="skills__content">
-                {skills.map((skills, key) => (
-                  <div id={skills.id} className="skills__data" key={key}>
-                    <h2>{skills.title}</h2>
-                    <p>{skills.skills}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <Button
-              className="ghost__btn"
-              href="https://drive.google.com/file/d/1pvO1xkI7ZKjdKUQ4cM0WPaBtjOMscJ2D/view?usp=drive_link"
-              target="_blank"
-              rel="noopener noreferrer"
-              text="Download CV"
-            />
           </section>
         </div>
       </div>
     </div>
   )
 }
-
-export default Skills

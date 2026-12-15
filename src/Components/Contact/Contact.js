@@ -1,4 +1,5 @@
 import React from 'react'
+import SectionHeading from '../Common/SectionHeading/SectionHeading'
 import "./Contact.css"
 import Button from '../Common/Button/Button'
 // import Modal from '../Common/Modal/Modal'
@@ -16,8 +17,8 @@ const Contact = () => {
         <div className="container" id='contact'>
             <div className="contact content">
                 <div className="contact__box">
-                    <section className="contact__section">
-                        <h1 className='top-down'>Contact</h1>
+                    <section className="contact__section" aria-labelledby="contact-title">
+                        <SectionHeading number="05" label="Let’s connect" title="Contact" id="contact-title" dark centered />
                         <Button
                             className="ghost__btn"
                             href="mailto:jorge.rodriguez.r@gmail.com"

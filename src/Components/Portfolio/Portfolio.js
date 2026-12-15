@@ -1,15 +1,9 @@
-import React, { useState } from 'react'
+import React from 'react'
+import SectionHeading from '../Common/SectionHeading/SectionHeading'
 import './Portfolio.css'
 
-const Portfolio = () => {
-  const [bigCard] = useState([
-    /*{
-      image: require('../../assets/images/portfolio-flixcy-web.jpg'),
-      title: 'Flixcy',
-      description: 'Web application.',
-      tech: 'React, Next.js, TypeScript.',
-      url: 'https://flixcy.com/',
-    },*/
+const clients = [
+    
     {
       image: require('../../assets/images/portfolio-grupo-minero-superior-web.jpg'),
       title: 'Grupo Minero Superior',
@@ -39,13 +33,7 @@ const Portfolio = () => {
       tech: 'React Native, Flex, React Router Dom, JavaScript.',
       url: 'https://laika.com.co/city/bog/dog',
     },
-    /*{
-            image: require('../../assets/images/portfolio-softars-web.jpg'),
-            title: 'SoftArs',
-            description: 'Company website.',
-            tech: 'React, HTML, Sass, Javascript.',
-            url: 'http://softars.io/'
-        },*/
+    
     {
       image: require('../../assets/images/portfolio-lorusso-web.jpg'),
       title: 'T.S. Lorusso',
@@ -67,22 +55,23 @@ const Portfolio = () => {
       tech: 'Web design, HTML, CSS, JavaScript.',
       url: 'https://konvergy-web.vercel.app/',
     },
-  ])
+  
+]
 
-  const [smallCard] = useState([
+const designs = [
     {
       image: require('../../assets/images/portfolio-kiero-web.jpg'),
       title: 'Kiero Marketplace',
       description: 'Online shop.',
       tech: 'React, HTML, Sass, JavaScript.',
-      // url: 'https://kiero.co/'
+
     },
     {
       image: require('../../assets/images/portfolio-tigy-web.jpg'),
       title: 'Tigy web',
       description: 'Web app / Social network.',
       tech: 'React, HTML, React Router Dom, Sass, JavaScript.',
-      // url: 'https://tigyweb.tigyapp.com/'
+
     },
     {
       image: require('../../assets/images/portfolio-hollywood-hel-web.jpg'),
@@ -96,59 +85,75 @@ const Portfolio = () => {
       description: 'Demo page.',
       tech: 'Web design, HTML, CSS, JavaScript.',
     },
-  ])
+  
+]
 
+// Optional until the original local asset has been committed. The narrow context
+// avoids a broken build and does not expose the product name in public copy.
+const bookingAssets = require.context('../../assets/images', false, /^\.\/portfolio-app-booking-web\.jpg$/)
+const bookingImage = bookingAssets.keys().length ? bookingAssets(bookingAssets.keys()[0]) : null
+const orderedClients = [clients[1], clients[3], clients[0], clients[2], ...clients.slice(4)]
+
+const ProjectImage = ({ image, title }) => (
+  <div className="project-visual">
+    {image ? <img src={image} alt={title + ' project screenshot'} loading="lazy" /> : <div className="project-visual__fallback">Booking &amp; Business Management Platform</div>}
+  </div>
+)
+
+const Project = ({ project, index }) => (
+  <article className="portfolio-project">
+    <ProjectImage image={project.image} title={project.title} />
+    <div className="portfolio-project__copy">
+      <span className="portfolio-project__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <h4>{project.title}</h4>
+      <p>{project.description}</p>
+      <p className="portfolio-project__tech">{project.tech.replace(/, /g, ' · ').replace(/\.$/, '')}</p>
+      {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={'View ' + project.title + ' project'}>View project ↗</a>}
+    </div>
+  </article>
+)
+
+const CategoryHeading = ({ number, title, description }) => (
+  <div className="portfolio-category">
+    <span aria-hidden="true">{number}</span><h3>{title}</h3><p>{description}</p>
+  </div>
+)
+
+export default function Portfolio() {
   return (
     <div className="container" id="portfolio">
       <div className="portfolio content">
-        <section className="portfolio__section">
-          <h1>Portfolio</h1>
-          <div className="portfolio__info big__card">
-            {bigCard.map((data, key) => (
-              <div className="porfolio__data box" key={key}>
-                <img src={data.image} alt={data.title} />
-                <div className="porfolio__data__text">
-                  <h2>{data.title}</h2>
-                  <p>{data.description}</p>
-                  <p className="tech">
-                    <span>{data.tech}</span>
-                  </p>
-                  {data.url ? (
-                    <a href={data.url} target="_blank" rel="noopener noreferrer">
-                      <p>View web</p>
-                    </a>
-                  ) : (
-                    ''
-                  )}
-                </div>
-              </div>
-            ))}
+        <section className="portfolio__section" aria-labelledby="portfolio-title">
+          <SectionHeading number="04" label="Selected work" title="Portfolio" id="portfolio-title" description="Professional collaborations, visual explorations and independent product development." />
+          <nav className="portfolio-nav" aria-label="Portfolio categories">
+            <a href="#client-projects">Client Projects</a><a href="#design-projects">Design &amp; Prototyping</a><a href="#personal-projects">Personal Projects</a>
+          </nav>
+          <div className="portfolio-group" id="client-projects">
+            <CategoryHeading number="01" title="Client Projects" description="Products and websites developed for others." />
+            <div className="portfolio-gallery">{orderedClients.map((project, index) => <Project key={project.title} project={project} index={index} />)}</div>
           </div>
-          <div className="portfolio__info small__card">
-            {smallCard.map((data, key) => (
-              <div className="porfolio__data box" key={key}>
-                <img src={data.image} alt={data.title} />
-                <div className="porfolio__data__text">
-                  <h3>{data.title}</h3>
-                  <p>{data.description}</p>
-                  <p className="tech">
-                    <span>{data.tech}</span>
-                  </p>
-                  {data.url ? (
-                    <a href={data.url} target="_blank" rel="noopener noreferrer">
-                      <p>View web</p>
-                    </a>
-                  ) : (
-                    ''
-                  )}
+          <div className="portfolio-group" id="design-projects">
+            <CategoryHeading number="02" title="Design & Prototyping" description="Interface design and frontend layout." />
+            <div className="portfolio-gallery">{designs.map((project, index) => <Project key={project.title} project={project} index={index} />)}</div>
+          </div>
+          <div className="portfolio-group" id="personal-projects">
+            <CategoryHeading number="03" title="Personal Projects" description="Independent product development." />
+            <article className="portfolio-personal">
+              <ProjectImage image={bookingImage} title="Booking and business management platform" />
+              <div className="portfolio-personal__copy">
+                <p className="portfolio-personal__status">Product in development</p>
+                <h4>Booking &amp; Business Management Platform.</h4>
+                <p>A service marketplace and reservation management platform connecting customers, businesses and independent professionals.</p>
+                <div className="portfolio-personal__contributions">
+                  <div><h5>Product concept &amp; UX</h5><p>Service discovery, booking flows and operational tools for providers.</p></div>
+                  <div><h5>Frontend architecture</h5><p>Reusable UI, multi-role experiences, API integration and responsive interfaces.</p></div>
+                  <div><h5>End-to-end development</h5><p>Product planning, frontend and backend development, with functionality evolving through internal testing.</p></div>
                 </div>
               </div>
-            ))}
+            </article>
           </div>
         </section>
       </div>
     </div>
   )
 }
-
-export default Portfolio

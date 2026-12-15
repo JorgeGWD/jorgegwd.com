@@ -1,0 +1,81 @@
+@use '../../../_variables' as *
+
+.App .section-heading
+  display: grid
+  gap: 16px
+  align-items: end
+  color: $soft-blue
+  min-width: 0
+
+.App .section-heading--split
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+  gap: 24px
+
+.App .section-heading--dark
+  color: $yellow
+
+.App .section-heading--center
+  text-align: center
+  justify-items: center
+
+.App .section-heading__eyebrow
+  font-size: .72rem
+  line-height: 1.6
+  font-weight: 700
+  letter-spacing: .17em
+  text-transform: uppercase
+  color: $soft-blue
+  margin: 0
+
+.App .section-heading--dark .section-heading__eyebrow
+  color: #fff
+
+.App .section-heading__title
+  font-size: clamp(2.8rem, 5.1vw, 4.75rem)
+  line-height: 1.05
+  letter-spacing: -.045em
+  font-weight: 720
+  margin: 9px 0 0
+  color: inherit
+
+.App .section-heading__description
+  font-size: 1rem
+  line-height: 1.6
+  font-weight: 400
+  margin: 0
+  max-width: 34em
+  color: $soft-gray
+
+.App .section-heading--dark .section-heading__description
+  color: #fff
+
+.App #about .profile__description span
+  background: none
+  -webkit-text-fill-color: currentColor
+  color: $soft-blue
+  font-size: inherit
+  font-weight: 500
+
+.App #about .section__content
+  min-width: 0
+
+.App #contact .contact__data__info
+  overflow-wrap: anywhere
+  min-width: 0
+
+.App #about, .App #experience, .App #skills, .App #portfolio, .App #contact
+  scroll-margin-top: 90px
+
+@media (max-width: 700px)
+  .App .section-heading--split
+    grid-template-columns: 1fr
+    gap: 14px
+
+
+@media (prefers-reduced-motion: reduce)
+  html
+    scroll-behavior: auto
+
+  .App *, .App *::before, .App *::after
+    animation-duration: .01ms !important
+    transition-duration: .01ms !important
