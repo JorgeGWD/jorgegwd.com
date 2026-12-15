@@ -21,10 +21,10 @@
 }
 
 .App .section-heading__eyebrow {
-  font-size: .72rem;
+  font-size: 0.72rem;
   line-height: 1.6;
   font-weight: 700;
-  letter-spacing: .17em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: #21729A;
   margin: 0;
@@ -37,7 +37,7 @@
 .App .section-heading__title {
   font-size: clamp(2.8rem, 5.1vw, 4.75rem);
   line-height: 1.05;
-  letter-spacing: -.045em;
+  letter-spacing: -0.045em;
   font-weight: 720;
   margin: 9px 0 0;
   color: inherit;
@@ -82,17 +82,13 @@
     grid-template-columns: 1fr;
     gap: 14px;
   }
-
 }
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
   .App *, .App *::before, .App *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-
 }

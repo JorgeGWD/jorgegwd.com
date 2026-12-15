@@ -6,11 +6,13 @@ button, a.ghost__btn, a.primary__btn {
   animation: button 0.5s ease;
   overflow: hidden;
 }
+
 button p, a.ghost__btn p, a.primary__btn p {
   z-index: 1;
   position: relative;
   font-size: 1.1rem;
 }
+
 button.primary__btn, a.primary__btn {
   color: #fff;
   padding: 15px 40px;
@@ -18,6 +20,7 @@ button.primary__btn, a.primary__btn {
   border: 1px solid #21729A;
   transition: all 0.25s;
 }
+
 button.ghost__btn, a.ghost__btn {
   color: #fff;
   padding: 15px 40px;
@@ -25,6 +28,7 @@ button.ghost__btn, a.ghost__btn {
   border: 1px solid #fff;
   transition: all 0.25s;
 }
+
 button.ghost__btn::after, a.ghost__btn::after {
   content: "";
   position: absolute;
@@ -38,10 +42,12 @@ button.ghost__btn::after, a.ghost__btn::after {
   transition: all 0.25s;
   opacity: 0;
 }
+
 button.ghost__btn:hover, a.ghost__btn:hover {
   color: #21729A;
   transition: all 0.25s;
 }
+
 button.ghost__btn:hover::after, a.ghost__btn:hover::after {
   transform: rotate(15deg) scale(29, 2);
   opacity: 1;
