@@ -16,10 +16,20 @@
 .portfolio .portfolio-nav
   display: flex
   flex-wrap: wrap
-  gap: 12px 24px
-  padding: 0 0 24px
+  gap: 12px 30px
+  padding: 0 0 20px
+  border-bottom: 1px solid #21729a35
 
-.portfolio .portfolio-nav a, .portfolio .portfolio-project a
+.portfolio .portfolio-nav a
+  color: $soft-blue
+  font-weight: 650
+  font-size: .95rem
+  text-decoration: none
+
+.portfolio .portfolio-nav a:hover
+  text-decoration: underline
+
+.portfolio .portfolio-project a
   color: $soft-blue
   font-weight: 650
   font-size: .9rem
@@ -36,6 +46,10 @@
   gap: 17px
   border-top: 1px solid #21729a35
   padding: 25px 0 15px
+
+.portfolio .portfolio-nav + .portfolio-group .portfolio-category
+  border-top: 0
+  padding-top: 0
 
 .portfolio .portfolio-category span, .portfolio .portfolio-project__index
   color: $soft-blue
@@ -228,6 +242,9 @@
 
   .portfolio .portfolio-nav
     gap: 9px 18px
+
+  .portfolio .portfolio-nav a
+    font-size: .86rem
 
   .portfolio .portfolio-project__index
     display: inline-block

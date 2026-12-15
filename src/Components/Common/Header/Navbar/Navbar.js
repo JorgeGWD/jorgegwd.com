@@ -13,7 +13,7 @@ const Navbar = () => {
     }
 
     return (
-        <nav>
+        <nav className="navbar">
             <input type="checkbox" id="check" ref={checkboxRef} />
             <label htmlFor="check" className="navbar__content-checkbtn">
                 <img src={IconMenu} alt="Menu" className='open-menu' />

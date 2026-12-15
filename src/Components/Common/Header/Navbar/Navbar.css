@@ -1,4 +1,4 @@
-nav {
+.navbar {
   position: relative;
   display: flex;
   justify-content: center;
@@ -6,20 +6,20 @@ nav {
   margin: 0 30px;
   width: 100%;
 }
-nav .navbar__content-menu {
+.navbar .navbar__content-menu {
   display: flex;
   gap: 40px;
   text-transform: uppercase;
   font-size: 1rem;
 }
-nav .navbar__content-menu a {
+.navbar .navbar__content-menu a {
   padding: 10px;
 }
-nav label {
+.navbar label {
   display: none;
   cursor: pointer;
 }
-nav label img {
+.navbar label img {
   position: absolute;
   top: -10px;
   right: 0px;
@@ -27,7 +27,7 @@ nav label img {
 }
 
 @media screen and (max-width: 768px) {
-  nav .navbar__content-menu {
+  .navbar .navbar__content-menu {
     z-index: 0;
     position: absolute;
     top: 46px;
@@ -43,10 +43,10 @@ nav label img {
     transition: 0.3s;
     box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.1);
   }
-  nav label {
+  .navbar label {
     display: flex;
   }
-  nav label img.close-menu {
+  .navbar label img.close-menu {
     opacity: 0;
   }
 }
@@ -74,4 +74,4 @@ input#check:checked ~ .navbar__content-checkbtn img.open-menu {
 input#check:checked ~ .navbar__content-checkbtn img.close-menu {
   opacity: 1;
   transform: rotate(180deg);
-}/*# sourceMappingURL=Navbar.css.map */
+}

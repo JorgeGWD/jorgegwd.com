@@ -1,6 +1,6 @@
-@import ../../../../_variables
+@use '../../../../_variables' as *
 
-nav
+.navbar
     position: relative
     display: flex
     justify-content: center
@@ -24,7 +24,7 @@ nav
             width: 1.5rem
 
 @media screen and (max-width: 768px)
-    nav
+    .navbar
         .navbar__content-menu
             z-index: 0
             position: absolute
@@ -45,6 +45,10 @@ nav
             img.close-menu
                 opacity: 0
     
+input#check:focus-visible + .navbar__content-checkbtn
+    outline: 2px solid #fff
+    outline-offset: 3px
+
 input#check:checked ~ .navbar__content-menu
     padding: 20px
     height: auto
