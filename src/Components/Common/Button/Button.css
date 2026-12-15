@@ -19,32 +19,57 @@ button.primary__btn, a.primary__btn {
   transition: all 0.25s;
 }
 button.ghost__btn, a.ghost__btn {
-  color: #fff;
-  padding: 15px 40px;
-  background-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(18rem, 100%);
+  min-height: 67px;
+  padding: 15px 24px;
   border: 1px solid #fff;
-  transition: all 0.25s;
+  border-radius: 1rem;
+  background-color: transparent;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-family: inherit;
+  transition: color .25s ease, background-color .25s ease;
 }
+
+button.ghost__btn p, a.ghost__btn p {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 35px;
+  letter-spacing: normal;
+  text-align: center;
+  color: inherit;
+}
+
 button.ghost__btn::after, a.ghost__btn::after {
-  content: "";
+  content: '';
   position: absolute;
-  top: -25%;
-  left: 48%;
-  width: 10px;
-  height: 100px;
+  inset: 0;
   z-index: 0;
-  transform: rotate(15deg);
   background-color: #fff;
-  transition: all 0.25s;
-  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .25s ease;
+  pointer-events: none;
 }
-button.ghost__btn:hover, a.ghost__btn:hover {
+
+button.ghost__btn:hover, a.ghost__btn:hover, button.ghost__btn:focus-visible, a.ghost__btn:focus-visible {
   color: #21729A;
-  transition: all 0.25s;
 }
-button.ghost__btn:hover::after, a.ghost__btn:hover::after {
-  transform: rotate(15deg) scale(29, 2);
-  opacity: 1;
+
+button.ghost__btn:hover::after, a.ghost__btn:hover::after, button.ghost__btn:focus-visible::after, a.ghost__btn:focus-visible::after {
+  transform: scaleX(1);
+}
+
+button.ghost__btn:focus-visible, a.ghost__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 @keyframes button {
