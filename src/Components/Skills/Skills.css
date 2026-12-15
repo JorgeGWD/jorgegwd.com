@@ -279,32 +279,7 @@
   margin-top: 36px;
 }
 
-.skills .skills-cv a.ghost__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 24px;
-  border: 1px solid #ffffffb0;
-  border-radius: 9px;
-  color: #fff;
-  text-decoration: none;
-  width: max-content;
-  margin: 0;
-}
-
-.skills .skills-cv a.ghost__btn p {
-  font-size: .9rem;
-  line-height: 1.5;
-  font-weight: 600;
-  margin: 0;
-}
-
-.skills .skills-cv a.ghost__btn:hover {
-  background: #ffffff18;
-  color: #fff;
-}
-
-.skills a:focus-visible, .skills summary:focus-visible {
+.skills summary:focus-visible {
   outline: 3px solid #F4D03F;
   outline-offset: 4px;
 }
