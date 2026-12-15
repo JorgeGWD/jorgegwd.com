@@ -145,7 +145,7 @@ const competencies = [
 ]
 
 const ExperienceEntry = ({ item }) => (
-  <article className="career-entry">
+  <article className="career-entry" data-scroll-reveal="card">
     <p className="career-entry__date"><FontAwesomeIcon icon={faCalendarAlt} aria-hidden="true" /> {item.date.replace(' - ', ' — ')}</p>
     <div className="career-entry__identity">
       <h3><FontAwesomeIcon icon={faBuilding} aria-hidden="true" /> {item.company}</h3>
@@ -172,13 +172,13 @@ export default function Skills() {
               <SectionHeading number="02" label="Professional background" title="Experience" id="experience-title" description="From web development to modular frontend architecture, digital products and technical leadership." dark />
               {experience.slice(0, 6).map(item => <ExperienceEntry key={item.company} item={item} />)}
               <details className="career-more">
-                <summary>Earlier experience · 2010–2018</summary>
+                <summary data-scroll-reveal>Earlier experience · 2010–2018</summary>
                 {experience.slice(6).map(item => <ExperienceEntry key={item.company} item={item} />)}
               </details>
             </div>
             <div className="integrated-skills" id="skills" aria-labelledby="skills-title">
               <SectionHeading number="03" label="Technical practice" title="Skills" id="skills-title" description="Technologies are the tools. Architecture, integration and product thinking are how I put them to work." dark />
-              <div className="skills-core">
+              <div className="skills-core" data-scroll-reveal>
                 <h3>Core technologies</h3>
                 <div className="skills-core__names">
                   {['React', 'Next.js', 'TypeScript', 'JavaScript'].map(technology => <span key={technology}>{technology}</span>)}
@@ -187,14 +187,14 @@ export default function Skills() {
               </div>
               <div className="skills-competencies">
                 {competencies.map(([title, description], index) => (
-                  <article key={title}>
+                  <article key={title} data-scroll-reveal="card">
                     <span className="skills-competencies__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                     <div><h3>{title}</h3><p>{description}</p></div>
                   </article>
                 ))}
               </div>
-              <div className="skills-domains"><h3>Product experience</h3><p>E-commerce / Editorial platforms / Mobility / Booking / Dashboards / Multi-role applications</p></div>
-              <div className="skills-cv"><Button className="ghost__btn" href="https://drive.google.com/file/d/1pvO1xkI7ZKjdKUQ4cM0WPaBtjOMscJ2D/view?usp=drive_link" target="_blank" rel="noopener noreferrer" text="Download CV" /></div>
+              <div className="skills-domains" data-scroll-reveal><h3>Product experience</h3><p>E-commerce / Editorial platforms / Mobility / Booking / Dashboards / Multi-role applications</p></div>
+              <div className="skills-cv" data-scroll-reveal><Button className="ghost__btn" href="https://drive.google.com/file/d/1pvO1xkI7ZKjdKUQ4cM0WPaBtjOMscJ2D/view?usp=drive_link" target="_blank" rel="noopener noreferrer" text="Download CV" /></div>
             </div>
           </section>
         </div>

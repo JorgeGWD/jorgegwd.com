@@ -11,12 +11,12 @@ const About = () => (
         <div className="section__content">
           <div className="profile__description">
             <div className="data__text">
-              <p>Hi, I'm Jorge Rodríguez, a <span>Frontend Developer</span> with 10+ years of experience building web applications and digital products.</p>
-              <p>I work mainly with <span>React, Next.js, TypeScript, and JavaScript</span>, with a focus on maintainable frontend architectures, reusable components, API integrations, performance, and responsive interfaces.</p>
-              <p>My experience spans <span>e-commerce, editorial platforms, mobility, booking, and other digital products</span>, working closely with multidisciplinary teams and contributing to technical and product decisions from solution definition to implementation.</p>
+              <p data-scroll-reveal>Hi, I'm Jorge Rodríguez, a <span>Frontend Developer</span> with 10+ years of experience building web applications and digital products.</p>
+              <p data-scroll-reveal>I work mainly with <span>React, Next.js, TypeScript, and JavaScript</span>, with a focus on maintainable frontend architectures, reusable components, API integrations, performance, and responsive interfaces.</p>
+              <p data-scroll-reveal>My experience spans <span>e-commerce, editorial platforms, mobility, booking, and other digital products</span>, working closely with multidisciplinary teams and contributing to technical and product decisions from solution definition to implementation.</p>
             </div>
           </div>
-          <div className="profile__pic">
+          <div className="profile__pic" data-scroll-reveal="card">
             <img src={ProfilePic} className="image-mask" alt="Jorge Rodríguez" />
           </div>
         </div>

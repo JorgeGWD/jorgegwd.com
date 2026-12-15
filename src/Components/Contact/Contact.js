@@ -19,11 +19,13 @@ const Contact = () => {
                 <div className="contact__box">
                     <section className="contact__section" aria-labelledby="contact-title">
                         <SectionHeading number="05" label="Let’s connect" title="Contact" id="contact-title" dark centered />
-                        <Button
-                            className="ghost__btn"
-                            href="mailto:jorge.rodriguez.r@gmail.com"
-                            text="Let's talk"
-                        />
+                        <div className="contact__cta" data-scroll-reveal>
+                            <Button
+                                className="ghost__btn"
+                                href="mailto:jorge.rodriguez.r@gmail.com"
+                                text="Let's talk"
+                            />
+                        </div>
                         {/*
                             open ? (
                                 <Modal
@@ -33,12 +35,12 @@ const Contact = () => {
                             ) : null
                         */}
                         <div className="contact__data__box">
-                            <div className="contact__data">
+                            <div className="contact__data" data-scroll-reveal="card">
                                 <h3>You can also find me on</h3>
                                 <a className="contact__data__info" href="https://twitter.com/JorgeGWD" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faTwitter} /><h5>twitter.com/jorgegwd</h5></a>
                                 <a className="contact__data__info" href="https://www.linkedin.com/in/jorgegwd" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faLinkedin} /><h5>linkedin.com/in/jorgegwd</h5></a>
                             </div>
-                            <div className="contact__data">
+                            <div className="contact__data" data-scroll-reveal="card">
                                 <h3>Or contact me directly</h3>
                                 <div className="contact__data__info">
                                     <FontAwesomeIcon icon={faMobile} /><h5 className="phone"><a href="https://wa.me/573142624751" target="_blank" rel="noopener noreferrer">(+57) 314 262 4751</a></h5>

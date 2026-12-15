@@ -8,8 +8,11 @@ import Contact from './Components/Contact/Contact'
 import './App.css'
 import './reset.css'
 import Portfolio from './Components/Portfolio/Portfolio'
+import useScrollReveal from './Components/Common/Motion/useScrollReveal'
+import './Components/Common/Motion/Motion.css'
 
 function App() {
+    useScrollReveal()
     return (
         <div className="App">
 

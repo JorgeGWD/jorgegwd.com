@@ -1,71 +1,68 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import './Typing.css'
 
-var TxtRotate = function(el, toRotate, period) {
-    this.toRotate = toRotate;
-    this.el = el;
-    this.loopNum = 0;
-    this.period = parseInt(period, 10) || 2000;
-    this.txt = '';
-    this.tick();
-    this.isDeleting = false;
- };
-  
-TxtRotate.prototype.tick = function() {
-    var i = this.loopNum % this.toRotate.length;
-    var fullTxt = this.toRotate[i];
-  
-    if (this.isDeleting) {
-      this.txt = fullTxt.substring(0, this.txt.length - 1);
-    } else {
-      this.txt = fullTxt.substring(0, this.txt.length + 1);
-    }
-  
-    this.el.innerHTML = '<span className="wrap">'+this.txt+'</span>';
-  
-    var that = this;
-    var delta = 300 - Math.random() * 100;
-  
-    if (this.isDeleting) { delta /= 2; }
-  
-    if (!this.isDeleting && this.txt === fullTxt) {
-      delta = this.period;
-      this.isDeleting = true;
-    } else if (this.isDeleting && this.txt === '') {
-      this.isDeleting = false;
-      this.loopNum++;
-      delta = 500;
-    }
-  
-    setTimeout(function() {
-      that.tick();
-    }, delta);
-};
-  
-  window.onload = function() {
-    var elements = document.getElementsByClassName('txt-rotate');
-    for (var i=0; i<elements.length; i++) {
-      var toRotate = elements[i].getAttribute('data-rotate');
-      var period = elements[i].getAttribute('data-period');
-      if (toRotate) {
-        new TxtRotate(elements[i], JSON.parse(toRotate), period);
-      }
-    }
-    // INJECT CSS
-    var css = document.createElement("style");
-    css.type = "text/css";
-    css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
-    document.body.appendChild(css);
-};
+const words = ['create', 'design', 'develop']
+const period = 2000
+const motionQuery = '(prefers-reduced-motion: reduce)'
 
-const Typing = () => {
+const Typing = ({ ready }) => {
+    const [text, setText] = useState(() => window.matchMedia(motionQuery).matches ? words[0] : '')
+
+    useEffect(() => {
+        if (!ready) return
+        const motion = window.matchMedia(motionQuery)
+        let timer
+        let index = 0
+        let word = ''
+        let deleting = false
+        let delay = 0
+
+        function tick() {
+            if (document.visibilityState !== 'visible' || motion.matches) return
+            const full = words[index % words.length]
+            word = deleting ? full.substring(0, word.length - 1) : full.substring(0, word.length + 1)
+            setText(word)
+
+            // Preserve the original typewriter's timings and word order.
+            delay = 300 - Math.random() * 100
+            if (deleting) delay /= 2
+            if (!deleting && word === full) {
+                delay = period
+                deleting = true
+            } else if (deleting && word === '') {
+                deleting = false
+                index++
+                delay = 500
+            }
+            timer = window.setTimeout(tick, delay)
+        }
+
+        function resume() {
+            window.clearTimeout(timer)
+            if (motion.matches) {
+                setText(words[0])
+                return
+            }
+            if (document.visibilityState === 'visible') {
+                setText(word)
+                timer = window.setTimeout(tick, delay)
+            }
+        }
+
+        motion.addEventListener('change', resume)
+        document.addEventListener('visibilitychange', resume)
+        resume()
+
+        return () => {
+            window.clearTimeout(timer)
+            motion.removeEventListener('change', resume)
+            document.removeEventListener('visibilitychange', resume)
+        }
+    }, [ready])
+
     return (
         <div className="typing">
-            <h1>We can <span
-                className="txt-rotate"
-                data-period="2000"
-                data-rotate='[ "create", "design", "develop" ]'>
-            </span>
+            <h1>We can <span className="txt-rotate">{text}</span>
             <br/>
             great things together.</h1>
         </div>

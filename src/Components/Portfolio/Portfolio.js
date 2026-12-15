@@ -101,7 +101,7 @@ const ProjectImage = ({ image, title }) => (
 )
 
 const Project = ({ project, index }) => (
-  <article className="portfolio-project">
+  <article className="portfolio-project" data-scroll-reveal="card">
     <ProjectImage image={project.image} title={project.title} />
     <div className="portfolio-project__copy">
       <span className="portfolio-project__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -114,7 +114,7 @@ const Project = ({ project, index }) => (
 )
 
 const CategoryHeading = ({ number, title, description }) => (
-  <div className="portfolio-category">
+  <div className="portfolio-category" data-scroll-reveal>
     <span aria-hidden="true">{number}</span><h3>{title}</h3><p>{description}</p>
   </div>
 )
@@ -125,7 +125,7 @@ export default function Portfolio() {
       <div className="portfolio content">
         <section className="portfolio__section" aria-labelledby="portfolio-title">
           <SectionHeading number="04" label="Selected work" title="Portfolio" id="portfolio-title" description="Professional collaborations, visual explorations and independent product development." />
-          <nav className="portfolio-nav" aria-label="Portfolio categories">
+          <nav data-scroll-reveal className="portfolio-nav" aria-label="Portfolio categories">
             <a href="#client-projects">Client Projects</a><a href="#design-projects">Design &amp; Prototyping</a><a href="#personal-projects">Personal Projects</a>
           </nav>
           <div className="portfolio-group" id="client-projects">
@@ -138,7 +138,7 @@ export default function Portfolio() {
           </div>
           <div className="portfolio-group" id="personal-projects">
             <CategoryHeading number="03" title="Personal Projects" description="Independent product development." />
-            <article className="portfolio-personal">
+            <article className="portfolio-personal" data-scroll-reveal="card">
               <ProjectImage image={bookingImage} title="Booking and business management platform" />
               <div className="portfolio-personal__copy">
                 <p className="portfolio-personal__status">Product in development</p>
