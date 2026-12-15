@@ -23,7 +23,7 @@ button.ghost__btn, a.ghost__btn {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: min(18rem, 100%);
+  width: min(18rem, calc(100vw - 60px), 100%);
   min-height: 67px;
   padding: 15px 24px;
   border: 1px solid #fff;
