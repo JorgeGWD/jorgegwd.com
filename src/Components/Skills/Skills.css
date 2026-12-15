@@ -274,8 +274,9 @@
 }
 
 .skills .skills-cv {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  justify-items: center;
+  text-align: center;
   margin-top: 36px;
 }
 
