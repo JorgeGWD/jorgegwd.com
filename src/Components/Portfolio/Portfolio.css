@@ -17,8 +17,10 @@
 .portfolio .portfolio-nav {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 12px 30px;
-  padding: 0 0 20px;
+  margin: 0;
+  padding: 0 0 8px;
   border-bottom: 1px solid rgba(33, 114, 154, 0.2078431373);
 }
 
