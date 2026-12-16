@@ -186,10 +186,9 @@ export default function Skills() {
                 </div>
               </div>
               <div className="skills-competencies">
-                {competencies.map(([title, description], index) => (
+                {competencies.map(([title, description]) => (
                   <article key={title} data-scroll-reveal="card">
-                    <span className="skills-competencies__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                    <div><h3>{title}</h3><p>{description}</p></div>
+                    <h3>{title}</h3><p>{description}</p>
                   </article>
                 ))}
               </div>

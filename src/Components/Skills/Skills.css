@@ -233,20 +233,8 @@
 }
 
 .skills .skills-competencies article {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: 12px;
   padding: 24px 0 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.3960784314);
-}
-
-.skills .skills-competencies__index {
-  color: #fff;
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding-top: 5px;
 }
 
 .skills .skills-competencies h3 {

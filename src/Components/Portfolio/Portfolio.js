@@ -100,11 +100,10 @@ const ProjectImage = ({ image, title }) => (
   </div>
 )
 
-const Project = ({ project, index }) => (
+const Project = ({ project }) => (
   <article className="portfolio-project" data-scroll-reveal="card">
     <ProjectImage image={project.image} title={project.title} />
     <div className="portfolio-project__copy">
-      <span className="portfolio-project__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       <h4>{project.title}</h4>
       <p>{project.description}</p>
       <p className="portfolio-project__tech">{project.tech.replace(/, /g, ' · ').replace(/\.$/, '')}</p>
@@ -113,9 +112,9 @@ const Project = ({ project, index }) => (
   </article>
 )
 
-const CategoryHeading = ({ number, title, description }) => (
+const CategoryHeading = ({ title, description }) => (
   <div className="portfolio-category" data-scroll-reveal>
-    <span aria-hidden="true">{number}</span><h3>{title}</h3><p>{description}</p>
+    <h3>{title}</h3><p>{description}</p>
   </div>
 )
 
@@ -129,15 +128,15 @@ export default function Portfolio() {
             <a href="#client-projects">Client Projects</a><a href="#design-projects">Design &amp; Prototyping</a><a href="#personal-projects">Personal Projects</a>
           </nav>
           <div className="portfolio-group" id="client-projects">
-            <CategoryHeading number="01" title="Client Projects" description="Products and websites developed for others." />
-            <div className="portfolio-gallery">{orderedClients.map((project, index) => <Project key={project.title} project={project} index={index} />)}</div>
+            <CategoryHeading title="Client Projects" description="Products and websites developed for others." />
+            <div className="portfolio-gallery">{orderedClients.map(project => <Project key={project.title} project={project} />)}</div>
           </div>
           <div className="portfolio-group" id="design-projects">
-            <CategoryHeading number="02" title="Design & Prototyping" description="Interface design and frontend layout." />
-            <div className="portfolio-gallery">{designs.map((project, index) => <Project key={project.title} project={project} index={index} />)}</div>
+            <CategoryHeading title="Design & Prototyping" description="Interface design and frontend layout." />
+            <div className="portfolio-gallery">{designs.map(project => <Project key={project.title} project={project} />)}</div>
           </div>
           <div className="portfolio-group" id="personal-projects">
-            <CategoryHeading number="03" title="Personal Projects" description="Independent product development." />
+            <CategoryHeading title="Personal Projects" description="Independent product development." />
             <article className="portfolio-personal" data-scroll-reveal="card">
               <ProjectImage image={bookingImage} title="Booking and business management platform" />
               <div className="portfolio-personal__copy">
