@@ -26,25 +26,38 @@
   width: 1.5rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 900px) {
+  .navbar {
+    position: static;
+    flex: 1;
+    margin: 0 20px;
+    justify-content: flex-end;
+  }
   .navbar .navbar__content-menu {
     z-index: 0;
     position: absolute;
-    top: 46px;
-    right: -120px;
+    top: 100%;
+    right: 0;
     flex-direction: column;
     width: 100vw;
     height: 0px;
     padding: 0 20px;
     overflow: hidden;
-    background-color: rgba(33, 114, 154, 0.85);
+    background-color: rgba(24, 91, 125, 0.98);
     backdrop-filter: blur(5px);
-    background: -moz-linear-gradient(to right, #21729a, #21729a);
+    background: -moz-linear-gradient(to right, #185B7D, #185B7D);
     transition: 0.3s;
     box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.1);
   }
   .navbar label {
     display: flex;
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .navbar label img {
+    top: 0;
+    right: 0;
   }
   .navbar label img.close-menu {
     opacity: 0;

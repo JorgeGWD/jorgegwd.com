@@ -16,8 +16,8 @@ button p, a.ghost__btn p, a.primary__btn p {
 button.primary__btn, a.primary__btn {
   color: #fff;
   padding: 15px 40px;
-  background-color: #21729A;
-  border: 1px solid #21729A;
+  background-color: #185B7D;
+  border: 1px solid #185B7D;
   transition: all 0.25s;
 }
 
@@ -44,7 +44,7 @@ button.ghost__btn::after, a.ghost__btn::after {
 }
 
 button.ghost__btn:hover, a.ghost__btn:hover {
-  color: #21729A;
+  color: #185B7D;
   transition: all 0.25s;
 }
 

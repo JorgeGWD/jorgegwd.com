@@ -1,4 +1,5 @@
 .logo {
+  flex-shrink: 0;
   display: grid;
   align-items: center;
 }/*# sourceMappingURL=Logo.css.map */

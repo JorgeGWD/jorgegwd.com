@@ -10,7 +10,7 @@
   max-width: calc(100% - 20px);
   min-width: calc(100% - 20px);
   border: none;
-  border-bottom: 2px solid #21729A;
+  border-bottom: 2px solid #185B7D;
   resize: none;
 }
 .contact__form .form input::-moz-placeholder, .contact__form .form textarea::-moz-placeholder {

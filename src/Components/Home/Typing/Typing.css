@@ -7,7 +7,7 @@
 .typing h1 span {
   font-weight: bold;
   font-style: italic;
-  background: linear-gradient(to left, #E67E22, #F4D03F);
+  background: linear-gradient(to left, #FFC15A, #F4D03F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

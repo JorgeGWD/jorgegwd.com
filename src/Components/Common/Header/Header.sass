@@ -6,16 +6,17 @@ header
     width: 100%
     background-color: rgba($soft-blue, 0)
     transition: all .5s
-    img
-        width: 250px
+    .logo img
+        display: block
+        width: clamp(220px, 22vw, 320px)
         height: auto
         transition: all .5s
     &.sticky
-        background-color: rgba($soft-blue, .85)
+        background-color: rgba($soft-blue, .98)
         backdrop-filter: blur(5px)
         background: -moz-linear-gradient(to right, rgba($soft-blue, 1), rgba($soft-blue, 1))
-        img
-            width: 200px
+        .logo img
+            width: clamp(200px, 18vw, 260px)
     .main__header
         display: flex
         justify-content: space-between
@@ -26,10 +27,10 @@ header
                 img
                     width: 1.5rem
 
-@media screen and (max-width: 425px)
-    header
-        img
-            width: 200px
+@media screen and (max-width: 900px)
+    header, header.sticky
+        .logo img
+            width: clamp(140px, 42vw, 240px)
 
 @keyframes header
     0%

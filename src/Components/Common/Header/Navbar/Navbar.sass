@@ -23,25 +23,35 @@
             right: 0px
             width: 1.5rem
 
-@media screen and (max-width: 768px)
+@media screen and (max-width: 900px)
     .navbar
+        position: static
+        flex: 1
+        margin: 0 20px
+        justify-content: flex-end
         .navbar__content-menu
             z-index: 0
             position: absolute
-            top: 46px
-            right: -120px
+            top: 100%
+            right: 0
             flex-direction: column
             width: 100vw
             height: 0px
             padding: 0 20px
             overflow: hidden
-            background-color: rgba($soft-blue, .85)
+            background-color: rgba($soft-blue, .98)
             backdrop-filter: blur(5px)
             background: -moz-linear-gradient(to right, rgba($soft-blue, 1), rgba($soft-blue, 1))
             transition: 0.3s
             box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.1)
         label
             display: flex
+            position: relative
+            width: 1.5rem
+            height: 1.5rem
+            img
+                top: 0
+                right: 0
             img.close-menu
                 opacity: 0
     

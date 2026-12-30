@@ -2,7 +2,7 @@
   display: grid;
   gap: 16px;
   align-items: end;
-  color: #21729A;
+  color: #185B7D;
   min-width: 0;
 }
 
@@ -26,7 +26,7 @@
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
-  color: #21729A;
+  color: #185B7D;
   margin: 0;
 }
 
@@ -49,7 +49,7 @@
   font-weight: 400;
   margin: 0;
   max-width: 34em;
-  color: #444;
+  color: #151922;
 }
 
 .App .section-heading--dark .section-heading__description {
@@ -59,7 +59,7 @@
 .App #about .profile__description span {
   background: none;
   -webkit-text-fill-color: currentColor;
-  color: #21729A;
+  color: #185B7D;
   font-size: inherit;
   font-weight: 500;
 }
@@ -74,7 +74,7 @@
 }
 
 .App #about, .App #experience, .App #skills, .App #portfolio, .App #contact {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 110px;
 }
 
 @media (max-width: 700px) {

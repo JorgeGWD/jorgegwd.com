@@ -2,21 +2,22 @@ header {
   z-index: 100;
   position: fixed;
   width: 100%;
-  background-color: rgba(33, 114, 154, 0);
+  background-color: rgba(24, 91, 125, 0);
   transition: all 0.5s;
 }
-header img {
-  width: 250px;
+header .logo img {
+  display: block;
+  width: clamp(220px, 22vw, 320px);
   height: auto;
   transition: all 0.5s;
 }
 header.sticky {
-  background-color: rgba(33, 114, 154, 0.85);
+  background-color: rgba(24, 91, 125, 0.98);
   backdrop-filter: blur(5px);
-  background: -moz-linear-gradient(to right, #21729a, #21729a);
+  background: -moz-linear-gradient(to right, #185B7D, #185B7D);
 }
-header.sticky img {
-  width: 200px;
+header.sticky .logo img {
+  width: clamp(200px, 18vw, 260px);
 }
 header .main__header {
   display: flex;
@@ -27,9 +28,9 @@ header .main__header nav label img {
   width: 1.5rem;
 }
 
-@media screen and (max-width: 425px) {
-  header img {
-    width: 200px;
+@media screen and (max-width: 900px) {
+  header .logo img, header.sticky .logo img {
+    width: clamp(140px, 42vw, 240px);
   }
 }
 @keyframes header {

@@ -11,7 +11,7 @@
   left: 0;
   width: 100%;
   height: 7vh;
-  background: linear-gradient(to right, #21729A, #002450);
+  background: linear-gradient(to right, #185B7D, #002450);
   -webkit-mask-size: cover;
   mask-size: cover;
 }
@@ -29,7 +29,7 @@
 }
 
 .skills .skills__box {
-  background: linear-gradient(to right, #21729A, #002450);
+  background: linear-gradient(to right, #185B7D, #002450);
   height: 100%;
 }
 

@@ -5,7 +5,7 @@ export default function Footer() {
     return (
         <footer>
             <div className="footer__content">
-                <p>JorgeGWD | Frontend Developer</p>
+                <p>JORGE/GWD | Frontend Developer</p>
                 {/* <p>{new Date().getFullYear()}</p> */}
             </div> 
         </footer>
