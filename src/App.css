@@ -109,9 +109,10 @@ span {
 }
 @media (max-width: 550px) {
   .typing h1 {
-    font-size: 3rem;
+    padding-inline: 10px;
+    font-size: clamp(2rem, 11.5vw, 3rem);
   }
   .typing h1 span {
-    font-size: 3rem;
+    font-size: inherit;
   }
 }/*# sourceMappingURL=App.css.map */
