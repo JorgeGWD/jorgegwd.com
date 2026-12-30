@@ -24,14 +24,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     outline-offset: 3px;
 }
 
-/*input:focus, select:focus {
-    border: 2px solid #99719e;
-}
-
-input, textarea, select {
-    border: none;
-}*/
-
 input[type=checkbox] {
     position: absolute;
     width: 1px;
